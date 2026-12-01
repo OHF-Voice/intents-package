@@ -5,7 +5,8 @@
       "data": [
         {
           "sentences": [
-            "stop de timer"
+            "(stop|annuleer) (de|mijn) timer",
+            "de timer stoppen"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -27,7 +28,8 @@
         },
         {
           "sentences": [
-            "wat is de temperatuur"
+            "wat is de temperatuur",
+            "hoe warm is het"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -95,7 +97,8 @@
         },
         {
           "sentences": [
-            "verkort de timer met {timer_minutes:minutes} (minuut|minuten)"
+            "verkort de timer met {timer_minutes:minutes} (minuut|minuten)",
+            "verkort de timer met een {timer_half_hour:minutes} uur"
           ],
           "metadata": {
             "slot_combination": "minutes_only"
@@ -117,7 +120,8 @@
       "data": [
         {
           "sentences": [
-            "zet de snelheid van de ventilator op {fan_speed:percentage} procent"
+            "zet de snelheid van de ventilator op {fan_speed:percentage} procent",
+            "zet de ventilator op {fan_speed:percentage} procent"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -149,7 +153,9 @@
       "data": [
         {
           "sentences": [
-            "welke datum is het vandaag"
+            "welke datum is het vandaag",
+            "welke dag is het vandaag",
+            "de hoeveelste is het vandaag"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -175,7 +181,9 @@
       "data": [
         {
           "sentences": [
-            "wat is de waarde van [de|het] {name}"
+            "wat is de waarde van [de|het] {name}",
+            "wat is [de|het] {name}",
+            "vertel me [de|het] {name}"
           ],
           "metadata": {
             "slot_combination": "name_only"
@@ -260,7 +268,8 @@
         },
         {
           "sentences": [
-            "verleng de timer met {timer_minutes:minutes} (minuut|minuten)"
+            "verleng de timer met {timer_minutes:minutes} (minuut|minuten)",
+            "verleng de timer met een {timer_half_hour:minutes} uur"
           ],
           "metadata": {
             "slot_combination": "minutes_only"
@@ -282,7 +291,8 @@
       "data": [
         {
           "sentences": [
-            "zet de helderheid in [de|het] {area} op {brightness} procent"
+            "zet de helderheid in [de|het] {area} op {brightness} procent",
+            "zet [de|het] {area} op {brightness} procent"
           ],
           "metadata": {
             "slot_combination": "area_brightness"
@@ -311,7 +321,7 @@
         },
         {
           "sentences": [
-            "zet de helderheid in [de|het] {floor} op {brightness} procent"
+            "zet de helderheid op [de|het] {floor} op {brightness} procent"
           ],
           "metadata": {
             "slot_combination": "floor_brightness"
@@ -449,7 +459,9 @@
       "data": [
         {
           "sentences": [
+            "laat maar",
             "laat maar zitten",
+            "vergeet het",
             "annuleer"
           ],
           "metadata": {
@@ -463,7 +475,8 @@
       "data": [
         {
           "sentences": [
-            "pauzeer de timer"
+            "pauzeer (de|mijn) timer",
+            "zet de timer op pauze"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -504,27 +517,16 @@
         },
         {
           "sentences": [
-            "zet de positie van [de|het] {name} op {position} procent"
+            "zet [de|het] {name} op {position} procent",
+            "zet de positie van [de|het] {name} op {position} procent",
+            "(open|sluit) [de|het] {name} tot {position} procent"
           ],
           "metadata": {
             "slot_combination": "name_only"
           },
           "requires_context": {
             "domain": [
-              "cover"
-            ]
-          },
-          "response": "default"
-        },
-        {
-          "sentences": [
-            "zet [de|het] {name} op {position} procent"
-          ],
-          "metadata": {
-            "slot_combination": "name_only"
-          },
-          "requires_context": {
-            "domain": [
+              "cover",
               "valve"
             ]
           },
@@ -574,7 +576,8 @@
       "data": [
         {
           "sentences": [
-            "zet een timer van {timer_hours:hours} (uur|uren)"
+            "zet een timer van {timer_hours:hours} (uur|uren)",
+            "timer van {timer_hours:hours} (uur|uren)"
           ],
           "metadata": {
             "slot_combination": "hours_only"
@@ -583,7 +586,10 @@
         },
         {
           "sentences": [
-            "zet een timer van {timer_minutes:minutes} (minuut|minuten)"
+            "zet een timer van {timer_minutes:minutes} (minuut|minuten)",
+            "timer van {timer_minutes:minutes} (minuut|minuten)",
+            "zet een timer van een {timer_half_hour:minutes} uur",
+            "timer van een {timer_half_hour:minutes} uur"
           ],
           "metadata": {
             "slot_combination": "minutes_only"
@@ -592,7 +598,10 @@
         },
         {
           "sentences": [
-            "zet een timer van {timer_seconds:seconds} seconde[s|n]"
+            "zet een timer van {timer_seconds:seconds} seconde[s|n]",
+            "timer van {timer_seconds:seconds} seconde[s|n]",
+            "zet een timer van een {timer_half_minute:seconds}",
+            "timer van een {timer_half_minute:seconds}"
           ],
           "metadata": {
             "slot_combination": "seconds_only"
@@ -605,7 +614,10 @@
       "data": [
         {
           "sentences": [
-            "hoe lang is de timer nog"
+            "timer status",
+            "status van de timer",
+            "hoeveel tijd is er nog over op de timer",
+            "hoe lang (is|duurt) de timer nog"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -618,7 +630,9 @@
       "data": [
         {
           "sentences": [
-            "doe de lichten uit in [de|het] {area}"
+            "doe de lichten uit in [de|het] {area}",
+            "doe de lichten in [de|het] {area} uit",
+            "doe de {area} lichten uit"
           ],
           "metadata": {
             "slot_combination": "area_domain"
@@ -630,7 +644,9 @@
         },
         {
           "sentences": [
-            "doe de ventilator uit in [de|het] {area}"
+            "doe de ventilator uit in [de|het] {area}",
+            "doe de ventilator in [de|het] {area} uit",
+            "doe de {area} ventilator uit"
           ],
           "metadata": {
             "slot_combination": "area_domain"
@@ -642,7 +658,8 @@
         },
         {
           "sentences": [
-            "doe de lichten uit"
+            "(doe|zet) (de lichten|het licht) uit",
+            "(licht|lichten) uit"
           ],
           "metadata": {
             "slot_combination": "domain_only"
@@ -659,7 +676,9 @@
         },
         {
           "sentences": [
-            "doe de lichten uit [in|op] [de|het] {floor}"
+            "doe de lichten uit (op|in) [de|het] {floor}",
+            "doe de lichten (op|in) [de|het] {floor} uit",
+            "doe de lichten {floor} uit"
           ],
           "metadata": {
             "slot_combination": "floor_domain"
@@ -671,7 +690,9 @@
         },
         {
           "sentences": [
-            "doe de ventilator uit [in|op] [de|het] {floor}"
+            "doe de ventilator uit (op|in) [de|het] {floor}",
+            "doe de ventilator (op|in) [de|het] {floor} uit",
+            "doe de ventilator {floor} uit"
           ],
           "metadata": {
             "slot_combination": "floor_domain"
@@ -733,7 +754,9 @@
       "data": [
         {
           "sentences": [
-            "doe de lichten aan in [de|het] {area}"
+            "doe de lichten aan in [de|het] {area}",
+            "doe de lichten in [de|het] {area} aan",
+            "doe de {area} lichten aan"
           ],
           "metadata": {
             "slot_combination": "area_domain"
@@ -745,7 +768,9 @@
         },
         {
           "sentences": [
-            "doe de ventilator aan in [de|het] {area}"
+            "doe de ventilator aan in [de|het] {area}",
+            "doe de ventilator in [de|het] {area} aan",
+            "doe de {area} ventilator aan"
           ],
           "metadata": {
             "slot_combination": "area_domain"
@@ -757,7 +782,8 @@
         },
         {
           "sentences": [
-            "doe de lichten aan"
+            "(doe|zet) (de lichten|het licht) aan",
+            "(licht|lichten) aan"
           ],
           "metadata": {
             "slot_combination": "domain_only"
@@ -774,7 +800,9 @@
         },
         {
           "sentences": [
-            "doe de lichten aan [in|op] [de|het] {floor}"
+            "doe de lichten aan (op|in) [de|het] {floor}",
+            "doe de lichten (op|in) [de|het] {floor} aan",
+            "doe de lichten {floor} aan"
           ],
           "metadata": {
             "slot_combination": "floor_domain"
@@ -786,7 +814,9 @@
         },
         {
           "sentences": [
-            "doe de ventilator aan [in|op] [de|het] {floor}"
+            "doe de ventilator aan (op|in) [de|het] {floor}",
+            "doe de ventilator (op|in) [de|het] {floor} aan",
+            "doe de ventilator {floor} aan"
           ],
           "metadata": {
             "slot_combination": "floor_domain"
@@ -866,7 +896,7 @@
       "data": [
         {
           "sentences": [
-            "hervat de timer"
+            "(hervat|ga verder met) (de|mijn) timer"
           ],
           "metadata": {
             "slot_combination": "default"
@@ -977,7 +1007,7 @@
     "bs_open_states": {
       "values": [
         {
-          "in": "open",
+          "in": "(open|geopend)",
           "out": "on"
         },
         {
@@ -989,11 +1019,11 @@
     "bs_occupancy_states": {
       "values": [
         {
-          "in": "(aanwezigheid|bezet|[een] (persoon|personen|mensen))",
+          "in": "(bezet|in gebruik)",
           "out": "on"
         },
         {
-          "in": "(geen (aanwezigheid|personen)|leeg|onbezet)",
+          "in": "(leeg|onbezet|vrij|niet bezet)",
           "out": "off"
         }
       ]
@@ -1045,15 +1075,15 @@
     "cover_classes": {
       "values": [
         {
-          "in": "(luifel[s]|[zonne]scherm[en])",
+          "in": "(luifel[s]|[zonne]scherm[en]|markies|markiezen|zonwering)",
           "out": "awning"
         },
         {
-          "in": "(jaloezie[ën]|luxaflex)",
+          "in": "(jaloezie[ën]|luxaflex|lamellen)",
           "out": "blind"
         },
         {
-          "in": "(gordijn[en]|vitrage[s])",
+          "in": "([over]gordijn[en]|vitrage[s])",
           "out": "curtain"
         },
         {
@@ -1069,7 +1099,7 @@
           "out": "gate"
         },
         {
-          "in": "(screen[s]|rolgordijn[en])",
+          "in": "(screen[s]|rolgordijn[en]|vouwgordijn[en])",
           "out": "shade"
         },
         {
@@ -1077,7 +1107,207 @@
           "out": "shutter"
         },
         {
-          "in": "(raam|ramen)",
+          "in": "([dak]raam|[dak]ramen)",
+          "out": "window"
+        }
+      ]
+    },
+    "cover_classes_the": {
+      "values": [
+        {
+          "in": "([de] luifel|[de|alle] luifels|[het] [zonne]scherm|[de|alle] [zonne]schermen|[de] markies|[de|alle] markiezen|[de] zonwering)",
+          "out": "awning"
+        },
+        {
+          "in": "([de] jaloezie|[de|alle] jaloezieën|[de|alle] luxaflex|[de|alle] lamellen)",
+          "out": "blind"
+        },
+        {
+          "in": "([het] [over]gordijn|[de|alle] [over]gordijnen|[de] vitrage|[de|alle] vitrages)",
+          "out": "curtain"
+        },
+        {
+          "in": "([de] deur|[de|alle] deuren)",
+          "out": "door"
+        },
+        {
+          "in": "([de] garage[ ]deur|[de|alle] garage[ ]deuren)",
+          "out": "garage"
+        },
+        {
+          "in": "([het] hek|[de|alle] hekken|[de] poort|[de|alle] poorten)",
+          "out": "gate"
+        },
+        {
+          "in": "([de] screen|[de|alle] screens|[het] rolgordijn|[de|alle] rolgordijnen|[het] vouwgordijn|[de|alle] vouwgordijnen)",
+          "out": "shade"
+        },
+        {
+          "in": "([het] rolluik|[de|alle] rolluiken|[de] shutter|[de|alle] shutters)",
+          "out": "shutter"
+        },
+        {
+          "in": "([het] [dak]raam|[de|alle] [dak]ramen)",
+          "out": "window"
+        }
+      ]
+    },
+    "cover_classes_one": {
+      "values": [
+        {
+          "in": "(luifel|markies|zonwering|zonnescherm|scherm)",
+          "out": "awning"
+        },
+        {
+          "in": "(jaloezie|luxaflex)",
+          "out": "blind"
+        },
+        {
+          "in": "(vitrage|gordijn|overgordijn)",
+          "out": "curtain"
+        },
+        {
+          "in": "deur",
+          "out": "door"
+        },
+        {
+          "in": "(garagedeur|garage deur)",
+          "out": "garage"
+        },
+        {
+          "in": "(poort|hek)",
+          "out": "gate"
+        },
+        {
+          "in": "(screen|rolgordijn|vouwgordijn)",
+          "out": "shade"
+        },
+        {
+          "in": "(shutter|rolluik)",
+          "out": "shutter"
+        },
+        {
+          "in": "(raam|dakraam)",
+          "out": "window"
+        }
+      ]
+    },
+    "cover_classes_many": {
+      "values": [
+        {
+          "in": "(luifels|markiezen|zonneschermen|schermen)",
+          "out": "awning"
+        },
+        {
+          "in": "(jaloezieën|luxaflex|lamellen)",
+          "out": "blind"
+        },
+        {
+          "in": "(gordijnen|overgordijnen|vitrages)",
+          "out": "curtain"
+        },
+        {
+          "in": "deuren",
+          "out": "door"
+        },
+        {
+          "in": "(garagedeuren|garage deuren)",
+          "out": "garage"
+        },
+        {
+          "in": "(poorten|hekken)",
+          "out": "gate"
+        },
+        {
+          "in": "(screens|rolgordijnen|vouwgordijnen)",
+          "out": "shade"
+        },
+        {
+          "in": "(shutters|rolluiken)",
+          "out": "shutter"
+        },
+        {
+          "in": "(ramen|dakramen)",
+          "out": "window"
+        }
+      ]
+    },
+    "cover_classes_which_one": {
+      "values": [
+        {
+          "in": "(welke (luifel|markies|zonwering)|welk (zonnescherm|scherm))",
+          "out": "awning"
+        },
+        {
+          "in": "welke (jaloezie|luxaflex)",
+          "out": "blind"
+        },
+        {
+          "in": "(welke vitrage|welk (gordijn|overgordijn))",
+          "out": "curtain"
+        },
+        {
+          "in": "welke deur",
+          "out": "door"
+        },
+        {
+          "in": "welke (garagedeur|garage deur)",
+          "out": "garage"
+        },
+        {
+          "in": "(welke poort|welk hek)",
+          "out": "gate"
+        },
+        {
+          "in": "(welke screen|welk (rolgordijn|vouwgordijn))",
+          "out": "shade"
+        },
+        {
+          "in": "(welke shutter|welk rolluik)",
+          "out": "shutter"
+        },
+        {
+          "in": "welk (raam|dakraam)",
+          "out": "window"
+        }
+      ]
+    },
+    "cover_classes_every_one": {
+      "values": [
+        {
+          "in": "((elke|iedere) (luifel|markies|zonwering)|(elk|ieder) (zonnescherm|scherm))",
+          "out": "awning"
+        },
+        {
+          "in": "(elke|iedere) (jaloezie|luxaflex)",
+          "out": "blind"
+        },
+        {
+          "in": "((elke|iedere) vitrage|(elk|ieder) (gordijn|overgordijn))",
+          "out": "curtain"
+        },
+        {
+          "in": "(elke|iedere) deur",
+          "out": "door"
+        },
+        {
+          "in": "(elke|iedere) (garagedeur|garage deur)",
+          "out": "garage"
+        },
+        {
+          "in": "((elke|iedere) poort|(elk|ieder) hek)",
+          "out": "gate"
+        },
+        {
+          "in": "((elke|iedere) screen|(elk|ieder) (rolgordijn|vouwgordijn))",
+          "out": "shade"
+        },
+        {
+          "in": "((elke|iedere) shutter|(elk|ieder) rolluik)",
+          "out": "shutter"
+        },
+        {
+          "in": "(elk|ieder) (raam|dakraam)",
           "out": "window"
         }
       ]
@@ -1093,28 +1323,40 @@
           "out": "closed"
         },
         {
-          "in": "(open aan het gaan|aan het (openen|open gaan))",
+          "in": "aan het (openen|opengaan|open gaan)",
           "out": "opening"
         },
         {
-          "in": "(dicht aan het gaan|aan het (dicht gaan|sluiten))",
+          "in": "aan het (sluiten|dichtgaan|dicht gaan)",
           "out": "closing"
+        }
+      ]
+    },
+    "cover_position_half": {
+      "values": [
+        {
+          "in": "half",
+          "out": 50
         }
       ]
     },
     "brightness_level": {
       "values": [
         {
-          "in": "([het|de] max|[het|de] maximum|maximaal|[het|de] maximale|[z'n|zijn|het|de] hoogst[e]|maximaliseren)",
-          "out": 100
-        },
-        {
-          "in": "([het|de] helft|[het|de] halve|[het|de] midden|[het|de] middelst[e]|halveren)",
+          "in": "(de helft|half|halve (helderheid|sterkte)|het midden|de middelste stand)",
           "out": 50
         },
         {
-          "in": "([het|de] min|[het|de] minimum|minimaal|[het|de] minimale|[z'n|zijn|het|de] laagst[e]|minimaliseren)",
+          "in": "(min|minimaal|het min[imum]|het laagst[e]|(z'n|zijn) laagst[e]|[de|z'n|zijn] (laagste|minimale) (helderheid|stand|sterkte|felheid))",
           "out": 1
+        }
+      ]
+    },
+    "brightness_level_max": {
+      "values": [
+        {
+          "in": "(max|maximaal|het max[imum]|het hoogst[e]|(z'n|zijn) hoogst[e]|vol|volle (helderheid|sterkte)|[de|z'n|zijn] (hoogste|maximale) (helderheid|stand|sterkte|felheid))",
+          "out": 100
         }
       ]
     },
@@ -1129,7 +1371,7 @@
           "out": 2700
         },
         {
-          "in": "(koud|koel) wit",
+          "in": "(koud|koel|neutraal) wit",
           "out": 4000
         },
         {
@@ -1179,17 +1421,57 @@
         {
           "in": "roze",
           "out": "pink"
+        },
+        {
+          "in": "(turquoise|turkoois)",
+          "out": "turquoise"
         }
       ]
     },
     "volume_step": {
       "values": [
         {
-          "in": "(hoger|omhoog|verhogen|verhoog|harder)",
+          "in": "(hoger|omhoog|harder)",
           "out": "up"
         },
         {
-          "in": "(lager|omlaag|naar beneden|verlagen|verlaag|zachter)",
+          "in": "(lager|omlaag|naar beneden|zachter)",
+          "out": "down"
+        }
+      ]
+    },
+    "volume_step_verb": {
+      "values": [
+        {
+          "in": "verhoog",
+          "out": "up"
+        },
+        {
+          "in": "verlaag",
+          "out": "down"
+        }
+      ]
+    },
+    "volume_step_loud": {
+      "values": [
+        {
+          "in": "harder",
+          "out": "up"
+        },
+        {
+          "in": "zachter",
+          "out": "down"
+        }
+      ]
+    },
+    "volume_step_infinitive": {
+      "values": [
+        {
+          "in": "verhogen",
+          "out": "up"
+        },
+        {
+          "in": "verlagen",
           "out": "down"
         }
       ]
@@ -1241,23 +1523,35 @@
     "lock_states": {
       "values": [
         {
-          "in": "(dicht|[op] gesloten|op slot|vergrendeld)",
+          "in": "(dicht|gesloten|afgesloten|op slot|vergrendeld)",
           "out": "locked"
         },
         {
-          "in": "(open|geopend|niet (dicht|[op] gesloten|op slot|vergrendeld)|ontgrendeld)",
+          "in": "(open|geopend|ontgrendeld|van het slot|niet (dicht|gesloten|afgesloten|op slot|vergrendeld))",
           "out": "unlocked"
         }
       ]
     },
-    "timer_half": {
+    "light_burn_one": {
+      "values": [
+        {
+          "in": "brandt",
+          "out": "on"
+        }
+      ]
+    },
+    "light_burn_many": {
+      "values": [
+        {
+          "in": "branden",
+          "out": "on"
+        }
+      ]
+    },
+    "timer_half_hour": {
       "values": [
         {
           "in": "half",
-          "out": 30
-        },
-        {
-          "in": "halve",
           "out": 30
         },
         {
@@ -1270,14 +1564,114 @@
         }
       ]
     },
-    "timer_one_and_a_half": {
+    "timer_half_minute": {
+      "values": [
+        {
+          "in": "halve minuut",
+          "out": 30
+        },
+        {
+          "in": "half minuutje",
+          "out": 30
+        },
+        {
+          "in": "1/2 minuut",
+          "out": 30
+        },
+        {
+          "in": "1/2e minuut",
+          "out": 30
+        }
+      ]
+    },
+    "timer_one_and_a_half_hour": {
       "values": [
         {
           "in": "anderhalf",
           "out": 90
+        }
+      ]
+    },
+    "timer_one_and_a_half_minute": {
+      "values": [
+        {
+          "in": "anderhalve minuut",
+          "out": 90
         },
         {
-          "in": "anderhalve",
+          "in": "anderhalf minuutje",
+          "out": 90
+        }
+      ]
+    },
+    "timer_quarter": {
+      "values": [
+        {
+          "in": "een kwartier",
+          "out": 15
+        },
+        {
+          "in": "een kwartiertje",
+          "out": 15
+        },
+        {
+          "in": "drie[ ]kwartier",
+          "out": 45
+        }
+      ]
+    },
+    "timer_start_fraction_hour": {
+      "values": [
+        {
+          "in": "een half uur[tje]",
+          "out": 30
+        },
+        {
+          "in": "een 1/2 uur[tje]",
+          "out": 30
+        },
+        {
+          "in": "een 1/2e uur[tje]",
+          "out": 30
+        },
+        {
+          "in": "anderhalf uur[tje]",
+          "out": 90
+        },
+        {
+          "in": "een kwartier[tje]",
+          "out": 15
+        },
+        {
+          "in": "drie[ ]kwartier",
+          "out": 45
+        }
+      ]
+    },
+    "timer_start_fraction_minute": {
+      "values": [
+        {
+          "in": "een halve minuut",
+          "out": 30
+        },
+        {
+          "in": "een half minuutje",
+          "out": 30
+        },
+        {
+          "in": "een 1/2 minuut",
+          "out": 30
+        },
+        {
+          "in": "een 1/2e minuut",
+          "out": 30
+        },
+        {
+          "in": "anderhalve minuut",
+          "out": 90
+        },
+        {
+          "in": "anderhalf minuutje",
           "out": 90
         }
       ]
@@ -1285,56 +1679,135 @@
   },
   "expansion_rules": {
     "degrees": "([ ]°| graad| graden)",
-    "temp": "(temperatuur|verwarming)",
+    "temp": "(temperatuur|verwarming|thermostaat|airco[nditioning])",
     "warm": "(warm|heet|koud|koel)",
     "fan_mode_name": "(ventilator|fan)[ ](modus|stand)",
     "thermostat": "de (verwarming|thermostaat|airco[nditioning])",
     "target_temp": "(ingestelde temperatuur|doeltemperatuur)",
     "at_what_temp": "op (<how_many> graden|welke temperatuur)",
-    "of": "(van|bij|voor|op)",
     "here": "(hier|in de[ze] (kamer|ruimte))",
-    "change": "(zet|mag|mogen|doe|verander|maak|schakel)",
-    "change_infinitive": "[kunnen] (zetten|doen|veranderen|maken|aanpassen)",
-    "numeric_value_set_infinitive": "[kunnen] (zetten|doen|veranderen|aanpassen|maken|draaien|verhogen|verlagen|instellen)",
     "to": "(naar|op)",
-    "is": "(zijn|is|staa(n|t)|zit[ten]|word[t|en]|lig(t|gen))",
-    "all": "(alle|elke|iedere|overal)",
-    "my": "(de|mijn|m'n)",
-    "awning": "(luifel[s]|[zonne]scherm[en])",
-    "blind": "(jaloezie[ën]|luxaflex)",
-    "curtain": "(gordijn[en]|vitrage[s])",
-    "door": "deur[en]",
-    "garage": "garage[ ]deur[en]",
-    "gate": "(hek[ken]|poort[en])",
-    "shade": "(screen[s]|rolgordijn[en])",
-    "shutter": "(rolluik[en]|shutter[s])",
-    "window": "(raam|ramen)",
-    "cover": "[de|het] (<awning>|<blind>|<curtain>|<door>|<garage>|<gate>|<shade>|<shutter>|<window>)",
-    "closed": "(dicht|omlaag|naar beneden|neerwaarts)",
-    "fan": "[de|een] (ventilator[s|en]|fan[s])",
-    "state": "(status|staat|stand|waarde)",
-    "what_is": "(wat (is|zijn)|hoeveel (is|zijn)|hoe (hoog|laag) (is|zijn))",
-    "how_is": "(hoe (is|zijn)|hoe staat het met)",
-    "where_is": "(waar (is|zijn))",
-    "which": "welk[e]",
+    "on_off_verb": "(doe|zet|maak|schakel|mag|mogen)",
+    "turn_verb": "(doe|zet|maak|schakel)",
+    "on_infinitive": "(aan[ ](zetten|doen)|in[ ]schakelen)",
+    "off_infinitive": "uit[ ](zetten|doen|schakelen)",
+    "in_area": "(in|op|van) [de|het] {area}",
+    "in_area_strict": "(in|op) [de|het] {area}",
+    "on_floor": "(in|op|van) [de|het] {floor}",
+    "on_floor_strict": "(in|op) [de|het] {floor}",
+    "everywhere_here": "(overal <here>|hier overal)",
+    "in_house": "(in huis|in het [hele] huis|in heel het huis|in de hele woning|overal [in huis])",
+    "cover_set_naar": "(zet|verander|verhoog|verlaag)",
+    "cover_set_op_infinitive": "(zetten|doen|instellen)",
+    "cover_set_naar_infinitive": "(zetten|veranderen|verhogen|verlagen)",
+    "cover_open_close": "(open|sluit)",
+    "cover_open_close_to": "(tot|naar)",
+    "cover_percentage": "{position}[[ ]%| procent]",
+    "cover_position_of": "[de] (positie|stand) van",
+    "cover_change": "(doe|zet|maak|mag|mogen)",
+    "cover_open_particle": "(open|omhoog|naar boven)",
+    "cover_closed_particle": "(dicht|omlaag|naar beneden)",
+    "cover_open_infinitive": "(openen|open doen|omhoog doen|naar boven doen|optrekken|ophalen|open trekken|opentrekken|omhoog halen)",
+    "cover_closed_infinitive": "(sluiten|dicht doen|omlaag doen|naar beneden doen|dicht trekken|dichttrekken|neerhalen|neerlaten|laten zakken)",
+    "fan_noun": "(ventilator[s|en]|fan[s])",
+    "fan_speed_noun": "(<fan_noun>|(ventilator|fan)[ ]snelheid)",
+    "fan_percentage": "{fan_speed:percentage}[%| procent]",
+    "the_fan_sg": "de (ventilator|fan)",
+    "the_fan_pl": "de (ventilatoren|ventilators|fans)",
+    "the_fan": "(<the_fan_sg>|<the_fan_pl>)",
+    "all_fan_sg": "(elke|iedere) (ventilator|fan)",
+    "all_fan_pl": "alle (ventilatoren|ventilators|fans)",
+    "all_fan": "(<all_fan_sg>|<all_fan_pl>)",
+    "the_fans": "(<the_fan>|<all_fan>)",
+    "the_fans_sg": "(<the_fan_sg>|<all_fan_sg>)",
+    "the_fans_pl": "(<the_fan_pl>|<all_fan_pl>)",
+    "all_fan_noun": "(ventilators|ventilatoren|fans)",
     "how_many": "hoe[ ]veel",
-    "are_any": "<is> [er] [een]",
-    "are_all": "<is> [<all>] [de]",
-    "lockable": "[de|het] (slot|deur|poort|rolluik)[en]",
-    "switch": "[de|het] (schakelaar[s]|switch[es]|stopcontact[en])",
+    "gs_be_one": "(is|staat)",
+    "gs_be_many": "(zijn|staan)",
+    "gs_be_lock_one": "(is|zit)",
+    "gs_be_lock_many": "(zijn|zitten)",
+    "gs_be_occupancy": "(is|zijn)",
+    "gs_light_one": "(lamp|licht|verlichting)",
+    "gs_light_many": "(lampen|lichten)",
+    "gs_light_which_one": "(welke (lamp|verlichting)|welk licht)",
+    "gs_light_every_one": "((elke|iedere) lamp|(elk|ieder) licht)",
+    "gs_fan_one": "(ventilator|fan)",
+    "gs_fan_many": "(ventilatoren|ventilators|fans)",
+    "gs_fan_which_one": "welke (ventilator|fan)",
+    "gs_fan_every_one": "(elke|iedere) (ventilator|fan)",
+    "gs_switch_one": "(schakelaar|switch|stopcontact)",
+    "gs_switch_many": "(schakelaars|switches|stopcontacten)",
+    "gs_switch_which_one": "(welke (schakelaar|switch)|welk stopcontact)",
+    "gs_switch_every_one": "((elke|iedere) (schakelaar|switch)|(elk|ieder) stopcontact)",
+    "gs_lock_one": "(slot|deur|poort)",
+    "gs_lock_many": "(sloten|deuren|poorten)",
+    "gs_lock_which_one": "(welke (deur|poort)|welk slot)",
+    "gs_lock_every_one": "((elke|iedere) (deur|poort)|(elk|ieder) slot)",
+    "gs_zone": "[al|nog] [(in|op|bij) [de|het]] {zone:state}",
+    "gs_value_of": "de [huidige] (status|stand|waarde) van",
+    "lawn_mower": "(grasmaaier|robotmaaier|maairobot)",
+    "lawn_mower_dock": "(huis|(zijn|z'n|het) (basis[ ]station|laad[ ]station|dock|docking[ ]station)|(zijn|z'n|de) basis)",
     "light_no_article": "(lamp[en]|licht[en]|verlichting)",
-    "light": "([de] lamp[en]|[het] licht|[de] lichten|[de] verlichting)",
-    "light_composed": "(lamp[en]|licht|verlichtings)",
-    "room_light": "([de] kamer[ ]lamp[en]|[het] kamer[ ]licht|[de] kamer[ ]lichten|[de] kamer[ ]verlichting)",
-    "all_light": "((elke|iedere) lamp|(elk|ieder|al het) licht|(alle|al de) verlichting|(alle|al de) lampen|(alle|al de) lichten)",
-    "brightness_no_article": "(helderheid|felheid|intensiteit|sterkte)",
-    "locked": "(<to> slot|[<to>] vergrendeld)",
-    "unlocked": "[<to>] (van [het] slot|ontgrendeld)",
-    "media_item": "(lied[je[s]]|nummer[s]|track[s]|item[s]|aflevering[en]|video[s]|film[pje][s]|muziek[je[s]]|playlist[s]|afspeellijst[en])",
+    "all_light": "(<all_light_sg>|<all_light_pl>)",
+    "all_light_sg": "((elke|iedere) lamp|(elk|ieder|al het) licht|(alle|al de) verlichting)",
+    "all_light_pl": "((alle|al de) lampen|(alle|al de) lichten)",
+    "brightness_no_article": "(helderheid|felheid|intensiteit|sterkte|lichtsterkte|lichtintensiteit)",
+    "light_set_op_infinitive": "[kunnen] (zetten|doen|draaien|instellen)",
+    "light_set_naar_infinitive": "[kunnen] (zetten|draaien|veranderen|verhogen|verlagen)",
+    "light_dim_to": "(naar|tot|op)",
+    "the_light": "(<the_light_sg>|<the_light_pl>)",
+    "the_light_sg": "(de lamp|het licht|de verlichting)",
+    "the_light_pl": "(de lampen|de lichten)",
+    "the_lights": "(<the_light>|<all_light>)",
+    "the_lights_sg": "(<the_light_sg>|<all_light_sg>)",
+    "the_lights_pl": "(<the_light_pl>|<all_light_pl>)",
+    "all_light_no_article": "(lampen|lichten|verlichting)",
+    "brightness_target": "({brightness}[%| procent]|{brightness_level:brightness}|{brightness_level_max:brightness})",
+    "brightness_target_noun": "(<brightness_target>|{brightness}(%| procent) <brightness_no_article>)",
+    "brightness_dim_target": "({brightness}[%| procent]|{brightness_level:brightness})",
+    "brightness_dim_target_noun": "(<brightness_dim_target>|{brightness}(%| procent) <brightness_no_article>)",
+    "light_color_op_infinitive": "[kunnen] (zetten|doen)",
+    "light_color_naar_infinitive": "[kunnen] veranderen",
+    "color_temperature_noun": "(kleurtemperatuur|kleur temperatuur|lichtkleur[temperatuur])",
+    "kelvin": "[ ](k|kelvin)",
+    "color_temperature_target": "({color_temperature:temperature}[<kelvin>]|{color_temperature_names:temperature})",
+    "color_temperature_target_kelvin": "({color_temperature:temperature}<kelvin>|{color_temperature_names:temperature})",
+    "boodschappenlijst": "((mijn|m'n|onze|de) [boodschappen[ ]]lijst|(mijn|m'n|ons|het) [boodschappen[ ]]lijstje|boodschappen[ ]lijst[je])",
+    "lijst_lidw": "(mijn|m'n|onze|de)",
+    "lijstje_lidw": "(mijn|m'n|ons|het)",
+    "naam_lidw": "(mijn|m'n|ons|onze|de|het)",
+    "lijst_achter_naam": "[ ][boodschappen[ ]]lijst",
+    "lijstje_achter_naam": "[ ][boodschappen[ ]]lijstje",
+    "lock_verb": "(doe|zet|draai)",
+    "lock_infinitive": "(vergrendelen|afsluiten|op slot (doen|zetten|draaien))",
+    "unlock_verb": "(doe|draai|haal)",
+    "unlock_infinitive": "(ontgrendelen|van [het] slot (doen|draaien|halen))",
+    "slot_of": "het slot van [de|het] {name}",
+    "media_item_de": "(muziek|film|aflevering|video|track|playlist|afspeellijst)",
+    "media_item_het": "(lied|liedje|nummer|item|filmpje|muziekje)",
+    "media_item": "(<media_item_de>|<media_item_het>)",
+    "the_media_item": "([de] <media_item_de>|[het] <media_item_het>)",
+    "this_media_item": "(deze <media_item_de>|dit <media_item_het>)",
+    "current_media_item": "([de] huidige <media_item_de>|[het] huidige <media_item_het>)",
+    "next_media_item": "(de volgende <media_item_de>|het volgende <media_item_het>|volgende <media_item>|volgend <media_item_het>)",
+    "previous_media_item": "(de vorige <media_item_de>|het vorige <media_item_het>|vorige <media_item>|vorig <media_item_het>)",
+    "volume_noun": "([het] volume|het geluid)",
+    "volume_target": "([het] volume|het geluid|de muziek)",
+    "a_bit": "(wat|een beetje|iets)",
+    "scene_name": "([de|het] {name}[[ ](scene|scène)]|[de] (scene|scène) {name})",
+    "script_name": "([de|het] {name}[[ ]script]|[het] script {name})",
+    "scene_in_area": "(in|op|van|voor) [de|het] {area}",
+    "scene_in_area_first": "(in|op|voor) [de|het] {area}",
     "timer_named": "(genaamd|met [de] naam|voor [de|het|een])",
     "timer": "(timer|kookwekker|eierwekker)",
-    "numeric_value_set": "(zet|doe|mag|verander|maak|draai|verhoog|verlaag)",
-    "open": "(open|omhoog|naar boven|opwaarts|op|optrekken|ophalen)"
+    "all_timers": "((alle|al (de|mijn|m'n)) <timer>s|(elke|iedere) <timer>)",
+    "vacuum": "(stofzuiger|robotstofzuiger|zuigrobot|stofzuigrobot|robotzuiger)",
+    "value_set_op": "(zet|draai|doe|mag)",
+    "value_set_naar": "(zet|draai|verander|verhoog|verlaag)",
+    "set_op_short": "(zet|doe|mag)",
+    "value_set_op_infinitive": "(zetten|draaien|doen|instellen)",
+    "value_set_naar_infinitive": "(zetten|draaien|veranderen|verhogen|verlagen)"
   },
   "skip_words": [
     "alstublieft",
@@ -1390,10 +1863,10 @@
     },
     "intents": {
       "HassGetState": {
+        "default": "{{ state.state_with_unit }}",
         "one": "{{ slots.name | capitalize }} is {{ state.state_with_unit }}\n",
         "one_yesno": "{% if query.matched %}\n  Ja\n{% else %}\n  Nee, die is {{ state.state_with_unit }}\n{% endif %}\n",
-        "one_zone": "{% if query.matched %}\n  Ja\n{% elif state.state == 'not_home' %}\n  Nee, die is niet thuis\n{% else %}\n  Nee, die is in de zone {{ state.state_with_unit }}\n{% endif %}\n",
-        "bs_yesno": "{% if query.matched %}\n  Ja\n{% else %}\n  Nee\n{% endif %}\n",
+        "one_zone": "{% if query.matched %}\n  Ja\n{% elif state.state == 'not_home' %}\n  Nee, die is niet thuis\n{% elif state.state == 'home' %}\n  Nee, die is thuis\n{% else %}\n  Nee, die is in de zone {{ state.state_with_unit }}\n{% endif %}\n",
         "any": "{% if query.matched %}\n  {% set match = query.matched | map(attribute=\"name\") | sort | list %}\n  {% if match | length > 4 %}\n    Ja, {{ match[:3] | join(\", \") }} en nog {{ (match | length - 3) }}\n  {%- else -%}\n    Ja,\n    {% for name in match -%}\n      {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} en {% endif -%}\n      {{ name }}\n    {%- endfor -%}\n  {% endif %}\n{% else %}\n  Nee\n{% endif %}\n",
         "all": "{% if not query.unmatched: %}\n  Ja\n{% else %}\n  {% set no_match = query.unmatched | map(attribute=\"name\") | sort | list %}\n  {% if no_match | length > 4 %}\n    Nee, {{ no_match[:3] | join(\", \") }} en nog {{ (no_match | length - 3) }} niet\n  {%- else -%}\n    Nee,\n    {% for name in no_match -%}\n      {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} en {% endif -%}\n      {{ name }}\n    {%- endfor %} niet\n  {% endif %}\n{% endif %}\n",
         "which": "{% if not query.matched %}\n  Geen\n{% else %}\n  {% set match = query.matched | map(attribute=\"name\") | sort | list %}\n  {% if match | length > 4 %}\n    {{ match[:3] | join(\", \") }} en nog {{ (match | length - 3) }}\n  {% else %}\n    {%- for name in match -%}\n      {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} en {% endif -%}\n      {{ name }}\n    {%- endfor -%}\n  {% endif %}\n{% endif %}\n",
@@ -1408,21 +1881,19 @@
         "fans_floor": "Ventilatoren uitgezet",
         "cover": "Gesloten",
         "light_all": "Alle lampen uitgezet",
-        "fan_all": "Alle ventilatoren uitgezet",
         "lock": "Ontgrendeld",
-        "lock_area": "Sloten ontgrendeld",
         "valve": "Gesloten",
-        "cover_device_class": "{{ slots.device_class }} gesloten"
+        "cover_device_class": "Gesloten"
       },
       "HassClimateSetTemperature": {
         "default": "Temperatuur ingesteld op {{ slots.temperature }} {{ 'graad' if (slots.temperature | float) == 1 else 'graden' }}"
       },
       "HassStartTimer": {
-        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', 'halve', '1/2', '1/2e'] else 90 if m in ['anderhalf', 'anderhalve'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['half', 'halve', '1/2', '1/2e'] else 90 if s in ['anderhalf', 'anderhalve'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer gezet voor {{ text }}{{ name }}\n",
-        "command": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', 'halve', '1/2', '1/2e'] else 90 if m in ['anderhalf', 'anderhalve'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['half', 'halve', '1/2', '1/2e'] else 90 if s in ['anderhalf', 'anderhalve'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} Opdracht wordt uitgevoerd over {{ text }}\n"
+        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', '1/2', '1/2e'] else 90 if m in ['anderhalf'] else 15 if m == 'een kwartier' else 45 if m in ['driekwartier', 'drie kwartier'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['halve minuut', 'half minuutje', '1/2 minuut', '1/2e minuut'] else 90 if s in ['anderhalve minuut', 'anderhalf minuutje'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer gezet voor {{ text }}{{ name }}\n",
+        "command": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', '1/2', '1/2e'] else 90 if m in ['anderhalf'] else 15 if m == 'een kwartier' else 45 if m in ['driekwartier', 'drie kwartier'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['halve minuut', 'half minuutje', '1/2 minuut', '1/2e minuut'] else 90 if s in ['anderhalve minuut', 'anderhalf minuutje'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} Opdracht wordt uitgevoerd over {{ text }}\n"
       },
       "HassShoppingListAddItem": {
-        "item_added": "{{ slots.item }} toegevoegd"
+        "item_added": "{{ slots.item | capitalize }} toegevoegd"
       },
       "HassTurnOn": {
         "default": "Aangezet",
@@ -1434,9 +1905,8 @@
         "scene": "Geactiveerd",
         "script": "Gestart",
         "lock": "Vergrendeld",
-        "lock_area": "Sloten vergrendeld",
         "valve": "Geopend",
-        "cover_device_class": "{{ slots.device_class }} geopend",
+        "cover_device_class": "Geopend",
         "button": "Ingedrukt"
       },
       "HassMediaPause": {
@@ -1446,7 +1916,7 @@
         "default": "{% set translations = {\n  \"auto\": \"automatisch\",\n  \"on\": \"aan\",\n  \"off\": \"uit\",\n  \"low\": \"laag\",\n  \"medium\": \"gemiddeld\",\n  \"high\": \"hoog\",\n  \"top\": \"boven\",\n  \"middle\": \"midden\",\n  \"focus\": \"focus\",\n  \"diffuse\": \"diffuus\"\n} %} Ventilatormodus ingesteld op {{ translations.get(slots.fan_mode, slots.fan_mode) }}"
       },
       "HassGetCurrentTime": {
-        "default": "{% set minute_str = '{0:02d}'.format(slots.time.minute) %} Het is {{ slots.time.hour }}:{{ minute_str }}\n"
+        "default": "{% set hour_str = '{0:02d}'.format(slots.time.hour) %} {% set minute_str = '{0:02d}'.format(slots.time.minute) %} Het is {{ hour_str }}:{{ minute_str }}\n"
       },
       "HassPauseTimer": {
         "default": "Timer gepauzeerd"
@@ -1455,10 +1925,10 @@
         "default": ""
       },
       "HassTimerStatus": {
-        "default": "{% set num_timers = slots.timers | length %}\n{% set active_timers = slots.timers | selectattr('is_active') | list %}\n{% set num_active_timers = active_timers | length %}\n{% set paused_timers = slots.timers | rejectattr('is_active') | list %}\n{% set num_paused_timers = paused_timers | length %}\n{% set next_timer = None %}\n\n{% if num_timers == 0: %}\n  Geen timers.\n{% elif num_active_timers == 0: %}\n  {# No active timers #}\n  {{ num_paused_timers }} gepauzeerde timer{{ 's' if num_paused_timers > 1 }}.\n{% else: %}\n  {# At least one active timer #}\n  {% if num_active_timers == 1: %}\n    {% set next_timer = active_timers[0] %}\n  {% else: %}\n    {# Get active timer that will finish soonest #}\n    {% set sorted_timers = active_timers | sort(attribute='total_seconds_left') %}\n    {% set next_timer = sorted_timers[0] %}\n    {{ num_active_timers }} actieve timers.\n  {% endif %}\n\n  {% if num_paused_timers == 1: %}\n    1 gepauzeerde timer.\n  {% elif num_paused_timers > 0: %}\n    {{ num_paused_timers }} gepauzeerde timers.\n  {% endif %}\n{% endif %}\n\n{% if next_timer: %}\n  {# At least one active timer #}\n  {% if (next_timer.rounded_hours_left == 1) and (next_timer.rounded_minutes_left > 0): %}\n    1 uur en {{ next_timer.rounded_minutes_left }} minuten\n  {% elif (next_timer.rounded_hours_left == 1): %}\n    1 uur\n  {% elif (next_timer.rounded_hours_left > 1) and (next_timer.rounded_minutes_left > 0): %}\n    {{ next_timer.rounded_hours_left }} uur en {{ next_timer.rounded_minutes_left }} minuten\n  {% elif (next_timer.rounded_hours_left > 1): %}\n    {{ next_timer.rounded_hours_left }} uur\n  {% elif (next_timer.rounded_minutes_left == 1) and (next_timer.rounded_seconds_left > 0): %}\n    1 minuut en {{ next_timer.rounded_seconds_left }} seconden\n  {% elif (next_timer.rounded_minutes_left == 1): %}\n    1 minuut\n  {% elif (next_timer.rounded_minutes_left > 1) and (next_timer.rounded_seconds_left > 0): %}\n    {{ next_timer.rounded_minutes_left }} minuten en {{ next_timer.rounded_seconds_left }} seconden\n  {% elif (next_timer.rounded_minutes_left > 1): %}\n    {{ next_timer.rounded_minutes_left }} minuten\n  {% elif (next_timer.rounded_seconds_left == 1): %}\n    1 seconde\n  {% elif (next_timer.rounded_seconds_left > 1): %}\n    {{ next_timer.rounded_seconds_left }} seconden\n  {% endif %}\n\n  {% if num_timers > 1: %}\n    {# Give some extra information to disambiguate #}\n    over op\n    {% if (next_timer.start_hours > 0) and (next_timer.start_minutes > 0): %}\n      {{ next_timer.start_hours }} uur en {{ next_timer.start_minutes }} minuten\n    {% elif (next_timer.start_hours > 0): %}\n      {{ next_timer.start_hours }} uur\n    {% elif (next_timer.start_minutes > 0) and (next_timer.start_seconds > 0): %}\n      {{ next_timer.start_minutes }} minuten en {{ next_timer.start_seconds }} seconde\n    {% elif (next_timer.start_minutes > 0): %}\n      {{ next_timer.start_minutes }} minuten\n    {% elif (next_timer.start_seconds > 0): %}\n      {{ next_timer.start_seconds }} seconde\n    {% endif %}\n\n    {% if next_timer.name: %}\n      {{ next_timer.name }}\n    {% elif next_timer.area: %}\n      {{ next_timer.area }}\n    {% endif %}\n\n    timer.\n  {% else: %}\n    resterend.\n  {% endif %}\n{% endif %}\n"
+        "default": "{% set num_timers = slots.timers | length %}\n{% set active_timers = slots.timers | selectattr('is_active') | list %}\n{% set num_active_timers = active_timers | length %}\n{% set paused_timers = slots.timers | rejectattr('is_active') | list %}\n{% set num_paused_timers = paused_timers | length %}\n{% set next_timer = None %}\n\n{% if num_timers == 0: %}\n  Geen timers.\n{% elif num_active_timers == 0: %}\n  {# No active timers #}\n  {% if num_paused_timers == 1: %}\n    {% set next_timer = paused_timers[0] %}\n    Timer is gepauzeerd.\n  {% else: %}\n    {{ num_paused_timers }} gepauzeerde timers.\n  {% endif %}\n{% else: %}\n  {# At least one active timer #}\n  {% if num_active_timers == 1: %}\n    {% set next_timer = active_timers[0] %}\n  {% else: %}\n    {# Get active timer that will finish soonest #}\n    {% set sorted_timers = active_timers | sort(attribute='total_seconds_left') %}\n    {% set next_timer = sorted_timers[0] %}\n    {{ num_active_timers }} actieve timers.\n  {% endif %}\n\n  {% if num_paused_timers == 1: %}\n    1 gepauzeerde timer.\n  {% elif num_paused_timers > 0: %}\n    {{ num_paused_timers }} gepauzeerde timers.\n  {% endif %}\n{% endif %}\n\n{% if next_timer: %}\n  {# At least one active timer #}\n  {% set hl = next_timer.rounded_hours_left %}\n  {% set ml = next_timer.rounded_minutes_left %}\n  {% set sl = next_timer.rounded_seconds_left %}\n  {% if (hl > 0) and (ml > 0): %}\n    {{ hl }} uur en {{ ml }} {{ 'minuut' if ml == 1 else 'minuten' }}\n  {% elif (hl > 0): %}\n    {{ hl }} uur\n  {% elif (ml > 0) and (sl > 0): %}\n    {{ ml }} {{ 'minuut' if ml == 1 else 'minuten' }} en {{ sl }} {{ 'seconde' if sl == 1 else 'seconden' }}\n  {% elif (ml > 0): %}\n    {{ ml }} {{ 'minuut' if ml == 1 else 'minuten' }}\n  {% elif (sl > 0): %}\n    {{ sl }} {{ 'seconde' if sl == 1 else 'seconden' }}\n  {% endif %}\n\n  {% if num_timers > 1: %}\n    {# Give some extra information to disambiguate #}\n    over op de\n    {% if next_timer.name: %}\n      {{ next_timer.name }} timer\n    {% elif next_timer.area: %}\n      {{ next_timer.area }} timer\n    {% else: %}\n      timer\n    {% endif %}\n\n    {% set sh = next_timer.start_hours %}\n    {% set sm = next_timer.start_minutes %}\n    {% set ss = next_timer.start_seconds %}\n    {% if (sh > 0) and (sm > 0): %}\n      van {{ sh }} uur en {{ sm }} {{ 'minuut' if sm == 1 else 'minuten' }}.\n    {% elif (sh > 0): %}\n      van {{ sh }} uur.\n    {% elif (sm > 0) and (ss > 0): %}\n      van {{ sm }} {{ 'minuut' if sm == 1 else 'minuten' }} en {{ ss }} {{ 'seconde' if ss == 1 else 'seconden' }}.\n    {% elif (sm > 0): %}\n      van {{ sm }} {{ 'minuut' if sm == 1 else 'minuten' }}.\n    {% elif (ss > 0): %}\n      van {{ ss }} {{ 'seconde' if ss == 1 else 'seconden' }}.\n    {% else: %}\n      .\n    {% endif %}\n  {% else: %}\n    resterend.\n  {% endif %}\n{% endif %}\n"
       },
       "HassListAddItem": {
-        "item_added": "{{ slots.item }} toegevoegd"
+        "item_added": "{{ slots.item | capitalize }} toegevoegd"
       },
       "HassMediaPlayerUnmute": {
         "default": "Geluid aangezet"
@@ -1473,13 +1943,14 @@
         "default": "Vorige wordt afgespeeld"
       },
       "HassVacuumCleanArea": {
-        "default": "{{ slots.area | capitalize }} stofzuigen"
+        "default": "{{ slots.area | capitalize }} wordt gestofzuigd"
       },
       "HassLawnMowerStartMowing": {
         "default": "Gestart"
       },
       "HassGetWeather": {
-        "default": "{% set weather_condition = {\n  'clear': 'en helder',\n  'clear-night': 'en helder',\n  'cloudy': 'en bewolkt',\n  'exceptional': 'en extreem',\n  'fog': 'met mist',\n  'hail': 'met hagel',\n  'lightning': 'met onweer',\n  'lightning-rainy': 'met onweer en regen',\n  'partlycloudy': 'en gedeeltelijk bewolkt',\n  'pouring': 'met stortregen',\n  'rainy': 'met regen',\n  'snowy': 'met sneeuw',\n  'snowy-rainy': 'met sneeuw en regen',\n  'sunny': 'en zonnig',\n  'windy': 'met wind',\n  'windy-variant': 'met wind en bewolking'\n} %} {{ state.attributes.get('temperature') }} graden {{ weather_condition.get((state.state | string).lower(), \"\") }}\n"
+        "default": "{% set weather_condition = {\n  'clear': 'en helder',\n  'clear-night': 'en helder',\n  'cloudy': 'en bewolkt',\n  'exceptional': 'en extreem',\n  'fog': 'met mist',\n  'hail': 'met hagel',\n  'lightning': 'met onweer',\n  'lightning-rainy': 'met onweer en regen',\n  'partlycloudy': 'en gedeeltelijk bewolkt',\n  'pouring': 'met stortregen',\n  'rainy': 'met regen',\n  'snowy': 'met sneeuw',\n  'snowy-rainy': 'met sneeuw en regen',\n  'sunny': 'en zonnig',\n  'windy': 'met wind',\n  'windy-variant': 'met wind en bewolking'\n} %} {{ state.attributes.get('temperature') | float | round(1) | replace(\".\",\",\") | replace(\",0\",\"\") }} graden {{ weather_condition.get((state.state | string).lower(), \"\") }}\n",
+        "outside_temp": "{{ state.attributes.get('temperature') | float | round(1) | replace(\".\",\",\") | replace(\",0\",\"\") }} graden\n"
       },
       "HassLightSet": {
         "brightness": "Helderheid aangepast",
@@ -1520,23 +1991,23 @@
         "default": "{% if slots.media: %}\nMedia wordt afgespeeld\n{% else: %}\nMedia niet gevonden\n{% endif %}\n"
       },
       "HassClimateGetTemperature": {
-        "default": "{% set current_temperature = state_attr(state.entity_id, 'current_temperature') %} {% set temperature = state.state if current_temperature is none else current_temperature %} {% if temperature == 1: %}\n  {{ temperature }} graad\n{% else: %}\n  {{ temperature }} graden\n{% endif %}\n",
-        "target_temperature": "{% set temperature = state_attr(state.entity_id, 'temperature') %} {% if temperature is none: %}\n  Er is geen temperatuur ingesteld\n{% elif temperature == 1: %}\n  {{ temperature }} graad\n{% else: %}\n  {{ temperature }} graden\n{% endif %}\n"
+        "default": "{% set current_temperature = state_attr(state.entity_id, 'current_temperature') %} {% set temperature = (state.state if current_temperature is none else current_temperature) | float(none) %} {% if temperature is none: %}\n  De temperatuur is niet beschikbaar\n{% else: %}\n  {% set temperature = temperature | round(1) %}\n  {% set temperature = temperature | int if temperature == temperature | int else temperature | string | replace('.', ',') %}\n  {{ temperature }} {{ 'graad' if temperature == 1 else 'graden' }}\n{% endif %}\n",
+        "target_temperature": "{% set temperature = state_attr(state.entity_id, 'temperature') | float(none) %} {% if temperature is none: %}\n  Er is geen temperatuur ingesteld\n{% else: %}\n  {% set temperature = temperature | round(1) %}\n  {% set temperature = temperature | int if temperature == temperature | int else temperature | string | replace('.', ',') %}\n  {{ temperature }} {{ 'graad' if temperature == 1 else 'graden' }}\n{% endif %}\n"
       },
       "HassSetVolume": {
         "default": "Volume aangepast"
       },
       "HassFanSetSpeed": {
-        "default": "Snelheid aangepast"
+        "default": "Snelheid ingesteld"
       },
       "HassListCompleteItem": {
         "item_completed": "{{ slots.item | capitalize }} afgevinkt"
       },
       "HassDecreaseTimer": {
-        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', 'halve', '1/2', '1/2e'] else 90 if m in ['anderhalf', 'anderhalve'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['half', 'halve', '1/2', '1/2e'] else 90 if s in ['anderhalf', 'anderhalve'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer{{ name }} ingekort met {{ text }}\n"
+        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', '1/2', '1/2e'] else 90 if m in ['anderhalf'] else 15 if m == 'een kwartier' else 45 if m in ['driekwartier', 'drie kwartier'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['halve minuut', 'half minuutje', '1/2 minuut', '1/2e minuut'] else 90 if s in ['anderhalve minuut', 'anderhalf minuutje'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer{{ name }} ingekort met {{ text }}\n"
       },
       "HassIncreaseTimer": {
-        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', 'halve', '1/2', '1/2e'] else 90 if m in ['anderhalf', 'anderhalve'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['half', 'halve', '1/2', '1/2e'] else 90 if s in ['anderhalf', 'anderhalve'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer{{ name }} verlengd met {{ text }}\n"
+        "default": "{% set h = slots.hours if slots.hours is defined else none %} {% set m = slots.minutes if slots.minutes is defined else none %} {% set s = slots.seconds if slots.seconds is defined else none %} {% set h_text = h ~ ' uur' if h else '' %} {% set m_text = (30 if m in ['half', '1/2', '1/2e'] else 90 if m in ['anderhalf'] else 15 if m == 'een kwartier' else 45 if m in ['driekwartier', 'drie kwartier'] else m) ~ (' minuut' if m in [ '1', 'een', 'één'] else ' minuten') if m else '' %} {% set s_text = (30 if s in ['halve minuut', 'half minuutje', '1/2 minuut', '1/2e minuut'] else 90 if s in ['anderhalve minuut', 'anderhalf minuutje'] else s) ~ (' seconde' if s in [ '1', 'een', 'één'] else ' seconden') if s else '' %} {% set text_list = [ h_text, m_text, s_text] | select() | list %} {% set text = text_list[:-1] | join(', ') ~ ' en ' ~ text_list[-1] if text_list | count > 2 else text_list | join(' en ') %} {% set name = (' met de naam ' ~ slots.name | trim) if slots.name is defined else '' %} Timer{{ name }} verlengd met {{ text }}\n"
       },
       "HassMediaPlayerMute": {
         "default": "Geluid uitgezet"

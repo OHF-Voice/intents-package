@@ -411,7 +411,8 @@
         {
           "sentences": [
             "to nevadí",
-            "zapomeň na to"
+            "zapomeň na to",
+            "už nic"
           ],
           "metadata": {
             "slot_combination": "default"

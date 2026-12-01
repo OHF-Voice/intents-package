@@ -595,6 +595,36 @@
         },
         {
           "sentences": [
+            "aktivuj {name} <area>",
+            "aktivuj scénu {name} <area>"
+          ],
+          "metadata": {
+            "slot_combination": "name_area_scene"
+          },
+          "requires_context": {
+            "domain": [
+              "scene"
+            ]
+          },
+          "response": "scene"
+        },
+        {
+          "sentences": [
+            "stlač {name}"
+          ],
+          "metadata": {
+            "slot_combination": "name_button"
+          },
+          "requires_context": {
+            "domain": [
+              "button",
+              "input_button"
+            ]
+          },
+          "response": "button"
+        },
+        {
+          "sentences": [
             "zapni {name}",
             "rozsvieť {name}"
           ],
@@ -836,6 +866,78 @@
     },
     "todo_list_item": {
       "wildcard": true
+    },
+    "fan_mode": {
+      "values": [
+        {
+          "in": "auto",
+          "out": "auto"
+        },
+        {
+          "in": "automatický",
+          "out": "auto"
+        },
+        {
+          "in": "automatická",
+          "out": "auto"
+        },
+        {
+          "in": "automatické",
+          "out": "auto"
+        },
+        {
+          "in": "automatick(y|á|é)",
+          "out": "auto"
+        },
+        {
+          "in": "nízky",
+          "out": "low"
+        },
+        {
+          "in": "nízka",
+          "out": "low"
+        },
+        {
+          "in": "nízke",
+          "out": "low"
+        },
+        {
+          "in": "zapnut(y|á|é)",
+          "out": "on"
+        },
+        {
+          "in": "vypnut(y|á|é)",
+          "out": "off"
+        },
+        {
+          "in": "nízk(y|a|e)",
+          "out": "low"
+        },
+        {
+          "in": "stredn(y|á|é)",
+          "out": "medium"
+        },
+        {
+          "in": "vysok(y|á|é)",
+          "out": "high"
+        },
+        {
+          "in": "maximum",
+          "out": "top"
+        },
+        {
+          "in": "prostredn(y|á|é)",
+          "out": "middle"
+        },
+        {
+          "in": "koncentr(o|ova)van(y|á|é)",
+          "out": "focus"
+        },
+        {
+          "in": "difúzn(y|a|e)",
+          "out": "diffuse"
+        }
+      ]
     },
     "cover_states": {
       "values": [
@@ -1256,10 +1358,14 @@
         "lock": "Uzamykám {% if slots.name == 'all' %} všetky zámky {% else %} {{ slots.name }} {% endif %}\n",
         "scene": "Aktivujem scénu",
         "script": "Spúšťam skript",
-        "valve": "Otváram {{ slots.name }}"
+        "valve": "Otváram {{ slots.name }}",
+        "button": "Stláčam tlačidlo {{ slots.name }}"
       },
       "HassMediaPause": {
         "default": "Pozastavené"
+      },
+      "HassClimateSetFanMode": {
+        "default": "{% set translations = {\n  \"auto\": \"automatický\",\n  \"on\": \"zapnutý\",\n  \"off\": \"vypnutý\",\n  \"low\": \"nízky\",\n  \"medium\": \"stredný\",\n  \"high\": \"vysoký\",\n  \"top\": \"maximum\",\n  \"middle\": \"prostredný\",\n  \"focus\": \"koncentrovaný\",\n  \"diffuse\": \"difúzny\"\n} %} Režim ventilátora nastavený na {{ translations.get(slots.fan_mode, slots.fan_mode) }}"
       },
       "HassGetCurrentTime": {
         "default": "{% set minute_str = '{0:02d}'.format(slots.time.minute) %}\n{% if slots.time.hour == 1: %} je {{ slots.time.hour }}:{{ minute_str }} {% elif slots.time.hour in [2, 3, 4]: %} sú {{ slots.time.hour }}:{{ minute_str }} {% else: %} je {{ slots.time.hour }}:{{ minute_str }} {% endif %}\n"
