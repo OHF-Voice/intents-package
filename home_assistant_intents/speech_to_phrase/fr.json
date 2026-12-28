@@ -41,6 +41,15 @@
         },
         {
           "sentences": [
+            "Quelle est la température dans [<le>]{floor}"
+          ],
+          "metadata": {
+            "slot_combination": "floor_only"
+          },
+          "response": "default"
+        },
+        {
+          "sentences": [
             "Quelle est la température de [<le>]{name}"
           ],
           "metadata": {
@@ -946,6 +955,50 @@
         }
       ]
     },
+    "fan_mode": {
+      "values": [
+        {
+          "in": "auto[matique]",
+          "out": "auto"
+        },
+        {
+          "in": "marche",
+          "out": "on"
+        },
+        {
+          "in": "arrêt",
+          "out": "off"
+        },
+        {
+          "in": "(faible|bas|basse)",
+          "out": "low"
+        },
+        {
+          "in": "moyen[ne]",
+          "out": "medium"
+        },
+        {
+          "in": "(élevé[e]|fort[e]|haut[e])",
+          "out": "high"
+        },
+        {
+          "in": "supérieur",
+          "out": "top"
+        },
+        {
+          "in": "milieu",
+          "out": "middle"
+        },
+        {
+          "in": "(concentré[e]|focalisé[e])",
+          "out": "focus"
+        },
+        {
+          "in": "diffus[e]",
+          "out": "diffuse"
+        }
+      ]
+    },
     "cover_classes": {
       "values": [
         {
@@ -1177,6 +1230,8 @@
     "temperature_couleur": "température [(de|de la) couleur]",
     "ventilateur": "[le ](ventilateur|ventilo|brasseur d'air)",
     "ventilateurs": "[les ](ventilateurs|ventilos|brasseurs d'air)",
+    "mode_ventilation": "(mode [de ]ventilation|mode [du ]ventilateur|ventilation)",
+    "aspirateur": "(aspirateur|aspirateur robot|robot aspirateur|robot-aspirateur)",
     "media": "(morceau|chanson|musique|élément|podcast|film|vidéo|épisode|radio|média)",
     "lecture": "(lecture|visionnage)",
     "volume": "(volume|son|watt[s])",
@@ -1216,6 +1271,7 @@
     "arrete": "(arrête|arrêter|stoppe|stopper)",
     "ecoute": "(écoute|écouter)",
     "coche": "(coche|cocher|valide|valider|marque|marquer)",
+    "appuie": "(appuie|appuyer|presse|presser)",
     "eteins_dirty": "(étant|etant|étends|étend|étendre|état|et tant|et teins|et teint|et teints|et t'as|été|étais|était)",
     "mets_dirty": "(mais|maître)",
     "ferme_dirty": "faire",
@@ -1303,10 +1359,14 @@
         "lock": "Verrouillé",
         "scene": "Scène activée",
         "script": "Script démarré",
+        "button": "Bouton pressé",
         "valve": "Ouvert"
       },
       "HassMediaPause": {
         "default": "Lecture en pause"
+      },
+      "HassClimateSetFanMode": {
+        "default": "{% set translations = {\n  \"auto\": \"automatique\",\n  \"on\": \"marche\",\n  \"off\": \"arrêt\",\n  \"low\": \"faible\",\n  \"medium\": \"moyen\",\n  \"high\": \"élevé\",\n  \"top\": \"supérieur\",\n  \"middle\": \"milieu\",\n  \"focus\": \"concentré\",\n  \"diffuse\": \"diffus\"\n} %} Mode de ventilation réglé sur {{ translations.get(slots.fan_mode, slots.fan_mode) }}"
       },
       "HassGetCurrentTime": {
         "default": "{% set minute_str = '{0:02d}'.format(slots.time.minute) %} {% set hour_str = '{0:02d}'.format(slots.time.hour) %} Il est {{ hour_str }}:{{ minute_str }}\n"

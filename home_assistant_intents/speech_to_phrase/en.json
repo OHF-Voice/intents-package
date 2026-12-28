@@ -599,8 +599,8 @@
         {
           "sentences": [
             "timer[s] status",
-            "[how much] time [is] left on [the|my] timer[s]",
-            "how long [is] left on [the|my] timer[s]",
+            "[how much] time [is|do I have] left on [the|my] timer[s]",
+            "how long [is|do I have] left on [the|my] timer[s]",
             "status of [the|my] timer[s]"
           ],
           "metadata": {
@@ -1339,7 +1339,7 @@
         "all": "{% if not query.unmatched: %}\n  Yes\n{% else %}\n  {% set no_match = query.unmatched | map(attribute=\"name\") | sort | list %}\n  {% if no_match | length > 4 %}\n    No, {{ no_match[:3] | join(\", \") }} and {{ (no_match | length - 3) }} more are not {{ slots.state }}\n  {%- else -%}\n    No,\n    {% for name in no_match -%}\n      {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} and {% endif -%}\n      {{ name }}\n    {%- endfor %} {% if no_match | length > 1 %}are{% else %}is{% endif %} not {{ slots.state }}\n  {% endif %}\n{% endif %}\n",
         "which": "{% if not query.matched %}\n  Not any\n{% else: %}\n  {% set match = query.matched | map(attribute=\"name\") | sort | list %}\n  {% if match | length > 4 %}\n    {{ match[:3] | join(\", \") }} and {{ (match | length - 3) }} more\n  {% else %}\n    {%- for name in match -%}\n      {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} and {% endif -%}\n      {{ name }}\n    {%- endfor -%}\n  {% endif %}\n{% endif %}\n",
         "how_many": "{{ query.matched | length }}\n",
-        "where": "{% if not query.matched %}\n  Sorry, I am not aware of any person named {{ slots.name | capitalize }}\n{% else: %}\n  {% if state == \"not_home\" %}\n    {{ slots.name | capitalize }} is away\n  {% else %}\n    {{ slots.name | capitalize }} is at {{ state.state }}\n  {% endif %}\n{% endif %}\n"
+        "where": "{% if not query.matched %}\n  Sorry, I am not aware of any person named {{ slots.name | capitalize }}\n{% else: %}\n  {% if state.state == \"not_home\" %}\n    {{ slots.name | capitalize }} is away\n  {% else %}\n    {{ slots.name | capitalize }} is at {{ state.state }}\n  {% endif %}\n{% endif %}\n"
       },
       "HassTurnOff": {
         "default": "{% set translations = {\n  \"button\": \"the button\",\n  \"camera\": \"the camera\",\n  \"input_button\": \"the button\",\n  \"alarm_control_panel\": \"the alarm\",\n  \"automation\": \"the automation\",\n  \"fan\": \"the fan\",\n  \"climate\": \"the thermostat\",\n  \"humidifier\": \"the humidifier\",\n  \"input_boolean\": \"the switch\",\n  \"siren\": \"the siren\",\n  \"water_heater\": \"the water heater\",\n  \"light\": \"the light\",\n  \"switch\": \"the switch\",\n  \"remote\": \"the remote\",\n  \"vacuum\": \"the vacuum cleaner\",\n  \"media_player\": \"the media player\",\n  \"lawn_mower\": \"the lawn mower\"\n} %} Turned off {{ translations.get(state.domain) }}",

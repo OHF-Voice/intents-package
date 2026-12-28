@@ -41,6 +41,15 @@
         },
         {
           "sentences": [
+            "qual è la temperatura al {floor}"
+          ],
+          "metadata": {
+            "slot_combination": "floor_only"
+          },
+          "response": "default"
+        },
+        {
+          "sentences": [
             "qual è la temperatura del {name}"
           ],
           "metadata": {
@@ -262,6 +271,23 @@
           },
           "slots": {
             "domain": "light"
+          },
+          "response": "brightness_area"
+        },
+        {
+          "sentences": [
+            "imposta la luminosità al {brightness} per cento"
+          ],
+          "metadata": {
+            "slot_combination": "brightness_only"
+          },
+          "slots": {
+            "domain": "light"
+          },
+          "requires_context": {
+            "area": {
+              "slot": true
+            }
           },
           "response": "brightness_area"
         },
@@ -909,6 +935,50 @@
         }
       ]
     },
+    "fan_mode": {
+      "values": [
+        {
+          "in": "auto[matic(o|a)]",
+          "out": "auto"
+        },
+        {
+          "in": "acces(o|a)",
+          "out": "on"
+        },
+        {
+          "in": "spent(o|a)",
+          "out": "off"
+        },
+        {
+          "in": "bass(o|a)",
+          "out": "low"
+        },
+        {
+          "in": "medi(o|a)",
+          "out": "medium"
+        },
+        {
+          "in": "alt(o|a)",
+          "out": "high"
+        },
+        {
+          "in": "superiore",
+          "out": "top"
+        },
+        {
+          "in": "(centrale|intermedi(o|a))",
+          "out": "middle"
+        },
+        {
+          "in": "(concentrat(o|a)|focalizzat(o|a))",
+          "out": "focus"
+        },
+        {
+          "in": "diffus(o|a)",
+          "out": "diffuse"
+        }
+      ]
+    },
     "position_level": {
       "values": [
         {
@@ -1172,6 +1242,7 @@
   },
   "expansion_rules": {
     "temp": "(temp|temperatura)",
+    "climate_fan_mode": "modalità [<of>]<fan>",
     "the": "(l(o |a |e )|i[l] |gli |l'[ ])",
     "at": "(a[l |lla])",
     "in": "(all'interno |dentro |in | ne[l |i |gli |llo |lla |lle |ll'[ ]])",
@@ -1225,6 +1296,8 @@
     "play": "(riprod(uci|urre) | suon(a|are) | ascolt(a|are) | guard(a|are) | <to_do> partire | metti [su] | (fammi|fatemi) (sentire|vedere))",
     "timer_set": "(avvia|imposta|crea|attiva)",
     "timer_cancel": "(cancell(a|are)|stopp(a|are)|annull(a|are)|disattiv(a|are)|arrest(a|are)|ferm(a|are)|interromp(i|ere))",
+    "vacuum": "(robot [aspirapolvere] | aspirapolvere)",
+    "clean": "(pulisci | aspira | passa l'aspirapolvere)",
     "open": "(apr(i|ire) | alz(a|are))",
     "close": "(chiud(i|ere) | abbass(a|are))",
     "set": "( (impost|modific|cambi|sett)(a|are) | (mett|rend)(i|ere) )",
@@ -1327,11 +1400,15 @@
         "cover_device_class": "Ho aperto tutte le {{slots.device_class}}",
         "scene": "Ho attivato la scena {{ slots.name }}",
         "script": "Ho avviato {{ slots.name }}",
+        "button": "Ho premuto {{ slots.name }}",
         "lock": "Sto chiudendo a chiave",
         "valve": "Sto aprendo"
       },
       "HassMediaPause": {
         "default": "Messo in pausa"
+      },
+      "HassClimateSetFanMode": {
+        "default": "{% set translations = {\n  \"auto\": \"automatico\",\n  \"on\": \"acceso\",\n  \"off\": \"spento\",\n  \"low\": \"basso\",\n  \"medium\": \"medio\",\n  \"high\": \"alto\",\n  \"top\": \"superiore\",\n  \"middle\": \"centrale\",\n  \"focus\": \"concentrato\",\n  \"diffuse\": \"diffuso\"\n} %} Modalità ventola impostata su {{ translations.get(slots.fan_mode, slots.fan_mode) }}"
       },
       "HassGetCurrentTime": {
         "default": "{% set hour_str = '{0:02d}'.format(slots.time.hour) %} {% set minute_str = '{0:02d}'.format(slots.time.minute) %} Sono le {{ hour_str }}:{{ minute_str }}\n"
@@ -1372,9 +1449,13 @@
       "HassLightSet": {
         "brightness": "Ho impostato la luminosità di {{ slots.name }} al {{ slots.brightness }}",
         "brightness_area": "Ho impostato la luminosità in {{ slots.area }} al {{ slots.brightness }}",
-        "color": "Ho impostato il colore di {{ slots.name }} su {{ slots.color }}",
+        "brightness_floor": "Ho impostato la luminosità in {{ slots.floor }} al {{ slots.brightness }}",
+        "color": "{% set colors = {\n  \"white\": \"bianco\", \"black\": \"nero\", \"red\": \"rosso\", \"orange\": \"arancione\",\n  \"yellow\": \"giallo\", \"green\": \"verde\", \"blue\": \"blu\", \"purple\": \"viola\",\n  \"brown\": \"marrone\", \"pink\": \"rosa\", \"turquoise\": \"turchese\"\n} %} Ho impostato il colore di {{ slots.name }} su {{ colors.get(slots.color, slots.color) }}\n",
         "temperature": "Ho impostato la temperatura colore di {{ slots.name }}",
-        "color_area": "Ho impostato il colore in {{ slots.area }} su {{ slots.color }}"
+        "temperature_area": "Ho impostato la temperatura colore in {{ slots.area }}",
+        "temperature_floor": "Ho impostato la temperatura colore in {{ slots.floor }}",
+        "color_area": "{% set colors = {\n  \"white\": \"bianco\", \"black\": \"nero\", \"red\": \"rosso\", \"orange\": \"arancione\",\n  \"yellow\": \"giallo\", \"green\": \"verde\", \"blue\": \"blu\", \"purple\": \"viola\",\n  \"brown\": \"marrone\", \"pink\": \"rosa\", \"turquoise\": \"turchese\"\n} %} Ho impostato il colore in {{ slots.area }} su {{ colors.get(slots.color, slots.color) }}\n",
+        "color_floor": "{% set colors = {\n  \"white\": \"bianco\", \"black\": \"nero\", \"red\": \"rosso\", \"orange\": \"arancione\",\n  \"yellow\": \"giallo\", \"green\": \"verde\", \"blue\": \"blu\", \"purple\": \"viola\",\n  \"brown\": \"marrone\", \"pink\": \"rosa\", \"turquoise\": \"turchese\"\n} %} Ho impostato il colore in {{ slots.floor }} su {{ colors.get(slots.color, slots.color) }}\n"
       },
       "HassCancelAllTimers": {
         "default": "{% if slots.canceled < 1: %} Non è stato annullato alcun timer. {% elif slots.canceled == 1: %} È stato annullato 1 timer {% else: %} Sono stati annullati {{ slots.canceled }} timer. {% endif %}\n",

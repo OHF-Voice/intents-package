@@ -930,6 +930,50 @@
         }
       ]
     },
+    "fan_mode": {
+      "values": [
+        {
+          "in": "auto[m(á|a)tico]",
+          "out": "auto"
+        },
+        {
+          "in": "encendido",
+          "out": "on"
+        },
+        {
+          "in": "apagado",
+          "out": "off"
+        },
+        {
+          "in": "bajo",
+          "out": "low"
+        },
+        {
+          "in": "medio",
+          "out": "medium"
+        },
+        {
+          "in": "alto",
+          "out": "high"
+        },
+        {
+          "in": "superior",
+          "out": "top"
+        },
+        {
+          "in": "intermedio",
+          "out": "middle"
+        },
+        {
+          "in": "enfocado",
+          "out": "focus"
+        },
+        {
+          "in": "difuso",
+          "out": "diffuse"
+        }
+      ]
+    },
     "cover_states": {
       "values": [
         {
@@ -1255,6 +1299,9 @@
     "fan": "[el|los] (ventilador[es]|abanico[s])",
     "switch": "[el|los] (interruptor[es]|conmutador[es])",
     "lockable": "[de] [(el|la|l(a|o)s|mi[s])] (cancela[s]|cierre[s]|cerradura[s]|cerrojo[s]|llave[s]|pestillo[s]|puerta[s] [de garaje]|port(ón|ones))",
+    "cortacesped": "([el] [robot] cortac(é|e)sped|[la] (cortadora [de (césped|pasto)]|podadora))",
+    "cesped": "[el] (césped|pasto)",
+    "cortar_cesped": "(cortar|segar) [<cesped>]",
     "timer_set": "(<establece>|<inicia>|<crea>)",
     "timer_cancel": "(<cancela>|<elimina>|desactiv(a|e|ar|á))"
   },
@@ -1353,11 +1400,15 @@
         "cover_device_class": "Apertura completada",
         "scene": "Escena {{ slots.name }} activada",
         "script": "Script iniciado",
+        "button": "Botón {{ slots.name }} pulsado",
         "lock": "{{ slots.name }} se ha cerrado",
         "valve": "{{ slots.name }} se ha abierto"
       },
       "HassMediaPause": {
         "default": "Reproducción en pausa"
+      },
+      "HassClimateSetFanMode": {
+        "default": "{% set translations = {\n  \"auto\": \"automático\",\n  \"on\": \"encendido\",\n  \"off\": \"apagado\",\n  \"low\": \"bajo\",\n  \"medium\": \"medio\",\n  \"high\": \"alto\",\n  \"top\": \"superior\",\n  \"middle\": \"intermedio\",\n  \"focus\": \"enfocado\",\n  \"diffuse\": \"difuso\"\n} %} Modo del ventilador ajustado a {{ translations.get(slots.fan_mode, slots.fan_mode) }}"
       },
       "HassGetCurrentTime": {
         "default": "{% set next_hour = 0 %} {% set minute_str = \"\" %} {% if slots.time.minute > 0: %}\n    {% if slots.time.minute == 15: %}\n        {% set minute_str = \"y cuarto\" %}\n    {% elif slots.time.minute == 30: %}\n        {% set minute_str = \"y media\" %}\n    {% elif slots.time.minute < 30: %}\n        {% set minute_str = 'y {0:01d}'.format(slots.time.minute) %}\n    {% else: %}\n        {% set next_hour = 1 %}\n        {% if slots.time.minute == 45: %}\n           {% set minute_str = \"menos cuarto\" %}\n        {% else: %}\n            {% set minute_str = 'menos {0:01d}'.format(60 - slots.time.minute) %}\n        {% endif %}\n    {% endif %}\n{% endif %} {% if slots.time.hour + next_hour > 12: %}\n    {% set hour12 = slots.time.hour + next_hour - 12 %}\n{% elif slots.time.hour + next_hour == 0: %}\n    {% set hour12 = 12 %}\n{% else: %}\n    {% set hour12 = slots.time.hour + next_hour %}\n{% endif %} {% if hour12 == 1 : %}\n   Es la\n{% else: %}\n   Son las\n{% endif %} {{hour12}} {{minute_str}} {% if slots.time.hour == 0: %}\n    de la medianoche\n{% elif slots.time.hour < 4: %}\n    de la madrugada\n{% elif slots.time.hour < 12: %}\n    de la mañana\n{% elif slots.time.hour == 12: %}\n    del mediodía\n{% elif slots.time.hour < 21: %}\n    de la tarde\n{% else: %}\n    de la noche\n{% endif %}\n"
@@ -1389,6 +1440,9 @@
       "HassVacuumCleanArea": {
         "default": "Limpiando {{ slots.area }}"
       },
+      "HassLawnMowerStartMowing": {
+        "default": "Corte de césped iniciado"
+      },
       "HassGetWeather": {
         "default": "{% set weather_condition = {\n  'clear': 'Cielo despejado',\n  'clear-night': 'Cielo despejado',\n  'cloudy': 'Cielo nuboso',\n  'exceptional': 'Clima excepcionalmente adverso',\n  'fog': 'Niebla',\n  'hail': 'Precipitaciones en forma de granizo',\n  'lightning': 'Tormentas eléctricas',\n  'lightning-rainy': 'Lluvia y tormenta eléctrica',\n  'partlycloudy': 'Cielos parcialmente nublados',\n  'pouring': 'Lluvia copiosa',\n  'rainy': 'Lluvia',\n  'snowy': 'Precipitaciones en forma de nieve',\n  'snowy-rainy': 'Precipitaciones en forma de aguanieve',\n  'sunny': 'Sol',\n  'windy': 'Vientos',\n  'windy-variant': 'Vientos y nubes'\n} %}\n {{ weather_condition.get((state.state | string).lower(), \"\") }}, con una temperatura de {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit') }}\n"
       },
@@ -1400,6 +1454,12 @@
       "HassCancelAllTimers": {
         "default": "{% if slots.canceled < 1: %} No se ha cancelado ningún temporizador. {% elif slots.canceled == 1: %} Se ha cancelado 1 temporizador. {% else: %} Se han cancelado {{ slots.canceled }} temporizadores. {% endif %}\n",
         "area": "{% if slots.canceled < 1: %} No se ha cancelado ningún temporizador en {{ slots.area }}. {% elif slots.canceled == 1: %} Se ha cancelado 1 temporizador en {{ slots.area }}. {% else: %} Se han cancelado {{ slots.canceled }} temporizadores en {{ slots.area }}. {% endif %}\n"
+      },
+      "HassLawnMowerDock": {
+        "default": "Regresando a la base"
+      },
+      "HassBroadcast": {
+        "default": "Hecho"
       },
       "HassVacuumStart": {
         "default": "Limpieza iniciada"

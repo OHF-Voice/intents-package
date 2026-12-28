@@ -26,7 +26,7 @@
   },
   "ca-ES": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "cs-CZ": {
@@ -56,7 +56,7 @@
   },
   "el-GR": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "en-US": {
@@ -91,12 +91,12 @@
   },
   "fa-IR": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "fi-FI": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "fr-FR": {
@@ -126,7 +126,7 @@
   },
   "hi-IN": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "hr-HR": {
@@ -231,12 +231,12 @@
   },
   "pl-PL": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 3
   },
   "pt-PT": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 3
   },
   "pt-BR": {
@@ -246,12 +246,12 @@
   },
   "ro-RO": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "ru-RU": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 3
   },
   "sk-SK": {
@@ -261,7 +261,7 @@
   },
   "sl-SI": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "sr-RS": {
@@ -291,7 +291,7 @@
   },
   "tr-TR": {
     "cloud": 3,
-    "focused_local": 0,
+    "focused_local": 2,
     "full_local": 0
   },
   "uk-UA": {
